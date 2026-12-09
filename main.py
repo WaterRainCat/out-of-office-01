@@ -51,6 +51,9 @@ def main() -> int:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
             f.write(LINE)
         os.replace(tmp, target)
+        # The grader reads outputs as another user: mkstemp made the
+        # temp file 0600, so make the final file world-readable.
+        os.chmod(target, 0o644)
     except BaseException:
         try:
             os.unlink(tmp)
